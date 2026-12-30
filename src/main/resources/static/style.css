@@ -1,0 +1,26 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f5f6fb;color:#20213c;font:16px "Segoe UI",sans-serif}
+header,form,nav,footer {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav {justify-content:space-between}
+header {background:white;padding:22px 8%;border-bottom:1px solid #dedfed;font-size:21px}
+b,button {background:#5745d9;color:white;border:0;border-radius:9px;padding:8px 13px}
+small,nav,time {color:#626682;font-size:14px}
+main {width:min(980px,90%);margin:54px auto}
+h1 {font-size:38px;letter-spacing:-1px}
+form,article {padding:18px;background:white;border:1px solid #e1e2ee;border-radius:15px;box-shadow:0 3px 8px #20213c06}
+input,select,button {font:inherit;padding:11px;cursor:pointer}
+input,select {border:1px solid #d5d7e5;border-radius:9px;color:inherit;background:white}
+#title {flex:1;min-width:160px;cursor:text}
+nav {margin:32px 0 16px}
+section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}
+article {border-top:4px solid #8392b9}
+.ACTIVE {border-color:#edaa45}
+.DONE {border-color:#24af88}
+.DONE h3 {text-decoration:line-through;color:#626682}
+h3 {overflow-wrap:anywhere;min-height:50px}
+footer {margin-top:22px;gap:6px}
+footer button,#cancel {background:#f1efff;color:#4939b6}
+footer button:last-child {color:#aa3548;background:#ffeff1}
+footer button,select {font-size:14px;padding:8px}
+button:hover {filter:brightness(.93)}
+p {color:#aa3548}
