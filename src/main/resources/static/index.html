@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><b>✓</b> TaskFlow</strong><small>Personal workspace</small></header>
+<main>
+<h1>My tasks</h1>
+<form id="editor">
+<input id="title" placeholder="What needs doing?" aria-label="Task title" maxlength="120" required>
+<input id="date" type="date" aria-label="Due date">
+<button id="save">+ Add task</button>
+<button type="button" id="cancel" hidden>Cancel</button>
+</form>
+<p role="alert"></p>
+<nav><select id="filter" aria-label="Filter tasks"><option value="">All tasks</option></select><span id="summary"></span></nav>
+<section></section>
+</main>
+<script src="app.js"></script>
+</html>
