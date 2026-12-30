@@ -44,3 +44,9 @@ The test exercises the board and saves docs/board.png and docs/edit.png. Restart
 ## Contributions
 
 Individual project under [Siialitski71669](https://github.com/Siialitski71669). Scope includes the Spring Boot API, H2 schema, browser interface, tests and documentation. AI assistance was used for implementation and verification.
+
+## Board and task editor
+
+![Task board](docs/board.png)
+
+![Edit task](docs/edit.png)
