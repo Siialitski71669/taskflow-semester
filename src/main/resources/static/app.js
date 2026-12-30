@@ -3,6 +3,19 @@ const titleInput = find("#title");
 const dateInput = find("#date");
 const filter = find("#filter");
 const labels = {TODO: "To do", ACTIVE: "In progress", DONE: "Done"};
+const search = document.createElement('input');
+search.type = 'search';
+search.placeholder = 'Search by title';
+search.setAttribute('aria-label', 'Search by title');
+search.oninput = render;
+const sort = document.createElement('select');
+sort.setAttribute('aria-label', 'Sort tasks');
+sort.add(new Option('Due date', 'due'));
+sort.add(new Option('Title A–Z', 'title'));
+sort.add(new Option('Newest first', 'newest'));
+sort.onchange = render;
+filter.after(search, sort);
+
 let tasks = [];
 let editing = null;
 
@@ -34,6 +47,7 @@ async function request(path = "", method = "GET", data) {
             if (method === "POST") {
                 resetForm();
                 filter.value = "";
+                search.value = "";
             }
             await request();
         }
@@ -48,7 +62,11 @@ function render() {
     section.replaceChildren();
     const done = tasks.filter(task => task.status === "DONE").length;
     find("#summary").textContent = done + " of " + tasks.length + " completed";
-    for (const task of tasks) {
+    const query = search.value.trim().toLowerCase();
+    const visible = tasks.filter(task => task.title.toLowerCase().includes(query));
+    if (sort.value === 'title') visible.sort((a, b) => a.title.localeCompare(b.title));
+    if (sort.value === 'newest') visible.sort((a, b) => b.id - a.id);
+    for (const task of visible) {
         if (filter.value && filter.value !== task.status) continue;
         const card = document.createElement("article");
         card.className = task.status;
@@ -75,7 +93,7 @@ function render() {
         };
         section.append(card);
     }
-    if (!section.children.length) section.textContent = filter.value ? "No matching tasks." : "Add your first task above.";
+    if (!section.children.length) section.textContent = filter.value || query ? "No matching tasks." : "Add your first task above.";
 }
 
 find("form").onsubmit = async event => {
